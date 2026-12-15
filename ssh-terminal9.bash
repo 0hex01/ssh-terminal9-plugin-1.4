@@ -99,6 +99,11 @@ _terminal9_ssh_prepare_module() {
         return 1
     }
     if [[ ! -f $installed_module ]] || ! cmp -s "$module" "$installed_module"; then
+        printf 'SSH Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'SSH Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         if ! install -Dm755 "$module" "$installed_module"; then
             printf 'SSH Terminal: could not install the native plugin to %s.\n' \
                 "$plugin_dir" >&2
@@ -108,6 +113,11 @@ _terminal9_ssh_prepare_module() {
     # standalone binary alongside the module (like clientweb's helper)
     local app=$root/ssh-terminal-app installed_app=$plugin_dir/ssh-terminal-app
     if [[ -f $app ]] && ! cmp -s "$app" "$installed_app" 2>/dev/null; then
+        printf 'SSH Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'SSH Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm755 "$app" "$installed_app" ||
             printf 'SSH Terminal: could not update %s.\n' \
                 "$installed_app" >&2
@@ -116,6 +126,11 @@ _terminal9_ssh_prepare_module() {
     local installed_bash=$plugin_dir/ssh-terminal9.bash
     if [[ -f $root/ssh-terminal9.bash ]] && ! cmp -s -- \
             "$root/ssh-terminal9.bash" "$installed_bash" 2>/dev/null; then
+        printf 'SSH Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'SSH Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm600 "$root/ssh-terminal9.bash" "$installed_bash" ||
             printf 'SSH Terminal: could not update %s.\n' \
                 "$installed_bash" >&2
@@ -125,6 +140,11 @@ _terminal9_ssh_prepare_module() {
     if [[ -f $root/test-server.py ]] && ! cmp -s -- \
             "$root/test-server.py" "$plugin_dir/test-server.py" \
             2>/dev/null; then
+        printf 'SSH Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'SSH Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm755 "$root/test-server.py" \
             "$plugin_dir/test-server.py" ||
             printf 'SSH Terminal: could not update %s/test-server.py.\n' \

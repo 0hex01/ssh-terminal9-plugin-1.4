@@ -331,8 +331,12 @@ static std::string self_pane_leaf()
     const gchar *leaf = strrchr(cg, '/');
     leaf = leaf ? leaf + 1 : cg;
     std::string out =
-        g_str_has_prefix(leaf, "pane-") ? std::string(leaf) : std::string();
+        g_str_has_prefix(leaf, "pane") ? std::string(leaf) : std::string();
     g_free(cg);
+    /* cgroup leaves use pane_XXXXXXXX; show the pane name form pane-XXXXXXXX
+       so the title matches the approval popups */
+    if (out.size() > 4 && out[4] == '_')
+        out[4] = '-';
     return out;
 }
 
@@ -3992,7 +3996,7 @@ static void spawn_control_shell(PluginInstance *in,
             g_strchomp(cg);
             const gchar *leaf = strrchr(cg, '/');
             leaf = leaf ? leaf + 1 : cg;
-            if (g_str_has_prefix(leaf, "pane-"))
+            if (g_str_has_prefix(leaf, "pane"))
                 envv = g_environ_setenv(envv, "TERMINAL9_PANE_HANDOFF",
                                         leaf, TRUE);
         }
