@@ -175,14 +175,14 @@ Https://terminal9.neocities.org
 standalone binary, `sshterm`, and the bundled saved sessions:
 
 ```sh
-npm i @0hex01/ssh-terminal9-plugin-1.4          # project-local
-npm i -g @0hex01/ssh-terminal9-plugin-1.4       # puts sshterm + ssh-terminal on PATH
+npm i @0hex01/ssh-terminal9-plugin          # project-local
+npm i -g @0hex01/ssh-terminal9-plugin       # puts sshterm + ssh-terminal on PATH
 ```
 
 Then install the plugin from the package's loader:
 
 ```sh
-plugin "$(npm root -g)/@0hex01/ssh-terminal9-plugin-1.4/ssh-terminal9.bash"
+plugin "$(npm root -g)/@0hex01/ssh-terminal9-plugin/ssh-terminal9.bash"
 ```
 
 **Standalone** — run the .deb installer to get `ssh-terminal` and `sshterm`
