@@ -1,0 +1,4 @@
+[session]
+host=localhost
+port=2323
+proto=3
